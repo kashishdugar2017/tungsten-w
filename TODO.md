@@ -7,7 +7,7 @@
 - [x] 4. Take out `run_line` and the yellow warnings
 - [x] 5. Delete the `out` files at the end
 - [ ] 6. Show the line number of a broken promise
-- [ ] 7. Decide: stop or carry on when a promise breaks?
+- [x] 7. Decide: stop or carry on when a promise breaks?
 - [ ] 8. Run any file: `tungsten-w swim.w`
 - [x] 9. Work on Mac and Linux
 - [ ] 10. Bring back `has`, `not`, `even` and `between`

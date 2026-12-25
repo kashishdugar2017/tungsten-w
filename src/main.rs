@@ -48,6 +48,10 @@ fn translate(line: &str) -> String {
         let question = line.replacen("ensures ", "", 1);
         format!("ensures({}, {:?});", question, line)
     }
+    else if line.starts_with("demands") {
+        let question = line.replacen("demands", "", 1);
+        format!("demands({}, {:?});", question, line)
+    }
     else {
         line.to_string()
     }
