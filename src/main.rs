@@ -1,3 +1,4 @@
+#[allow(dead_code)]
 fn ensures(promise: bool, name: &str) {
     if promise == true {
     } else {
@@ -5,6 +6,7 @@ fn ensures(promise: bool, name: &str) {
     }
 }
 
+#[allow(dead_code)]
 fn run_line(line: &str) {
     let words: Vec<&str> = line.split_whitespace().collect();
     if words.is_empty() {
@@ -43,7 +45,7 @@ fn run_line(line: &str) {
 fn translate(line: &str) -> String {
     let line = line.trim();
     if line.starts_with("ensures") {
-        let question = line.replace("ensures ", "");
+        let question = line.replacen("ensures ", "", 1);
         format!("ensures({}, {:?});", question, line)
     }
     else {
@@ -56,13 +58,20 @@ fn main() {
     let mut rust = String::new();
     rust.push_str(include_str!("ensures.rs"));
     rust.push_str("\nfn main() {\n");
-    for (number, line) in code.lines().enumerate() {
+    for (_number, line) in code.lines().enumerate() {
         rust.push_str(&translate(line));
         rust.push('\n');
     }
     rust.push('}');
     std::fs::write("out.rs", rust).expect("can't make file");
     let program = format!("./out{}", std::env::consts::EXE_SUFFIX);
-    std::process::Command::new("rustc").arg("out.rs").status().expect("Can't find Rust");
-    std::process::Command::new(&program).status().expect("It didn't compile");
+    let result = std::process::Command::new("rustc").arg("out.rs").status().expect("Can't find Rust");
+    if result.success() {
+        std::process::Command::new(&program).status().expect("It didn't compile");
+    } else {
+        println!("That's not tungsten")
+    }
+    std::fs::remove_file("out.rs").ok();
+    std::fs::remove_file("out.pdb").ok();
+    std::fs::remove_file(&program).ok();
 }

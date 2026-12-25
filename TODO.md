@@ -1,11 +1,11 @@
 # tungsten.w: what's next
 
 ## Make it work
-- [ ] 1. A broken program never shows the old answer
+- [x] 1. A broken program never shows the old answer
 - [x] 2. Promises work inside an `if` (trim)
-- [ ] 3. The word "ensures" inside text stays safe
-- [ ] 4. Take out `run_line` and the yellow warnings
-- [ ] 5. Delete the `out` files at the end
+- [x] 3. The word "ensures" inside text stays safe
+- [x] 4. Take out `run_line` and the yellow warnings
+- [x] 5. Delete the `out` files at the end
 - [ ] 6. Show the line number of a broken promise
 - [ ] 7. Decide: stop or carry on when a promise breaks?
 - [ ] 8. Run any file: `tungsten-w swim.w`
