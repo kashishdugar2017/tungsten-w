@@ -62,6 +62,7 @@ fn main() {
     }
     rust.push('}');
     std::fs::write("out.rs", rust).expect("can't make file");
+    let program = format!("./out{}", std::env::consts::EXE_SUFFIX);
     std::process::Command::new("rustc").arg("out.rs").status().expect("Can't find Rust");
-    std::process::Command::new("./out.exe").status().expect("It didn't compile");
+    std::process::Command::new(&program).status().expect("It didn't compile");
 }

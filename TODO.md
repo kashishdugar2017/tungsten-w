@@ -9,7 +9,7 @@
 - [ ] 6. Show the line number of a broken promise
 - [ ] 7. Decide: stop or carry on when a promise breaks?
 - [ ] 8. Run any file: `tungsten-w swim.w`
-- [ ] 9. Work on Mac and Linux
+- [x] 9. Work on Mac and Linux
 - [ ] 10. Bring back `has`, `not`, `even` and `between`
 
 ## Make it mine
