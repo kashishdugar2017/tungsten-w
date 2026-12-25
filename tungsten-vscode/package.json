@@ -1,0 +1,24 @@
+{
+"name" :  "tungsten-w",
+"displayName" :  "tungsten.w",
+"version" :  "0.0.1",
+"publisher" :  "kashish",
+"engines": { "vscode": "^1.80.0" },
+"contributes": {
+  "languages": [
+    {
+      "id": "tungsten",
+      "aliases": ["Tungsten"],
+      "extensions": [".w"],
+      "icon": { "light": "./screw.png", "dark": "./screw.png" }
+            }
+        ],
+         "grammars": [
+            {
+              "language": "tungsten",
+              "scopeName": "source.tungsten",
+              "path": "./colors.json"
+            }
+        ]
+    }
+}

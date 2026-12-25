@@ -1,0 +1,66 @@
+fn ensures(promise: bool, name: &str) {
+    if promise == true {
+    } else {
+        println!("Promise broken: {}", name)
+    }
+}
+
+fn run_line(line: &str) {
+    let words: Vec<&str> = line.split_whitespace().collect();
+    if words.is_empty() {
+        return;
+    }
+    if words[0] == "ensures" {
+        match words[2] {
+            "==" => ensures(words[1] == words[3], line),
+            "not" => ensures(words[1] != words[3], line),
+            "has" => ensures(words[1].contains(words[3]), line),
+            "even" => {
+                let left: i32 = words[1].parse().expect("Not a number");
+                ensures(left % 2 == 0, line);
+            },
+            "between" => {
+                let middle: i32 = words[1].parse().expect("Not a number");
+                let low: i32 = words[3].parse().expect("Not a number");
+                let high: i32 = words[4].parse().expect("Not a number");
+                ensures(middle > low && middle < high, line);
+            }
+            "<" => {
+                let left: i32 = words[1].parse().expect("Not a number");
+                let right: i32 = words[3].parse().expect("Not a number");
+                ensures(left < right, line);
+            },
+            ">" => {
+                let left: i32 = words[1].parse().expect("Not a number");
+                let right: i32 = words[3].parse().expect("Not a number");
+                ensures(left > right, line);
+            },
+            _ => panic!("I don't know that sign"),
+        }
+    }
+}
+
+fn translate(line: &str) -> String {
+    if line.starts_with("ensures") {
+        let question = line.replace("ensures ", "");
+        format!("ensures({}, {:?});", question, line)
+    }
+    else {
+        line.to_string()
+    }
+}
+
+fn main() {
+    let code = std::fs::read_to_string("first.w").expect("Can't find the file");
+    let mut rust = String::new();
+    rust.push_str(include_str!("ensures.rs"));
+    rust.push_str("\nfn main() {\n");
+    for (number, line) in code.lines().enumerate() {
+        rust.push_str(&translate(line));
+        rust.push('\n');
+    }
+    rust.push('}');
+    std::fs::write("out.rs", rust).expect("can't make file");
+    std::process::Command::new("rustc").arg("out.rs").status().expect("Can't find Rust");
+    std::process::Command::new("./out.exe").status().expect("It didn't compile");
+}
