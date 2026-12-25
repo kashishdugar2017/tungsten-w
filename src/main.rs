@@ -42,16 +42,22 @@ fn run_line(line: &str) {
     }
 }
 
+#[allow(dead_code)]
+fn meaning(question: &str) -> String {
+    question.to_string()
+}
+
+#[allow(dead_code)]
 fn translate(line: &str, number: usize) -> String {
     let line = line.trim();
     let label = format!("line {}: {}", number, line);
     if line.starts_with("ensures") {
         let question = line.replacen("ensures ", "", 1);
-        format!("ensures({}, {:?});", question, label)
+        format!("ensures({}, {:?});", meaning(&question), label)
     }
     else if line.starts_with("demands") {
         let question = line.replacen("demands", "", 1);
-        format!("demands({}, {:?});", question, label)
+        format!("demands({}, {:?});", meaning(&question), label)
     }
     else {
         line.to_string()

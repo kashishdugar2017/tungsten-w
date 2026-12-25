@@ -1,0 +1,29 @@
+# The tungsten.w Book
+
+<img src="../tungsten-vscode/screw.png" alt="A tungsten screw with a K cut into its head" width="160">
+
+by Kashish
+
+tungsten.w is all of Rust, plus promises. So this book has two parts: first Rust, and then promises.
+
+## Part 1: Learning Rust
+
+1. Hello, world!
+2. A swim game
+3. Variables, functions and loops
+4. Ownership: the water bottle
+5. Structs: a blank form
+6. Enums and match: which door?
+7. Many files: packages, crates and modules
+8. Lists and maps: the swimsuit drawer and valet parking
+9. When things go wrong: errors
+10. Generics, traits and lifetimes
+
+## Part 2: Promises
+
+11. Your first promise: `ensures`
+12. When it must stop: `demands`
+13. The lazy packer: how to write a good promise
+14. How tungsten.w works inside
+
+*This book is just starting, so most chapters aren't written yet.*
