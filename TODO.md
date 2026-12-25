@@ -6,7 +6,7 @@
 - [x] 3. The word "ensures" inside text stays safe
 - [x] 4. Take out `run_line` and the yellow warnings
 - [x] 5. Delete the `out` files at the end
-- [ ] 6. Show the line number of a broken promise
+- [x] 6. Show the line number of a broken promise
 - [x] 7. Decide: stop or carry on when a promise breaks?
 - [ ] 8. Run any file: `tungsten-w swim.w`
 - [x] 9. Work on Mac and Linux

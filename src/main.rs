@@ -42,15 +42,16 @@ fn run_line(line: &str) {
     }
 }
 
-fn translate(line: &str) -> String {
+fn translate(line: &str, number: usize) -> String {
     let line = line.trim();
+    let label = format!("line {}: {}", number, line);
     if line.starts_with("ensures") {
         let question = line.replacen("ensures ", "", 1);
-        format!("ensures({}, {:?});", question, line)
+        format!("ensures({}, {:?});", question, label)
     }
     else if line.starts_with("demands") {
         let question = line.replacen("demands", "", 1);
-        format!("demands({}, {:?});", question, line)
+        format!("demands({}, {:?});", question, label)
     }
     else {
         line.to_string()
@@ -62,8 +63,8 @@ fn main() {
     let mut rust = String::new();
     rust.push_str(include_str!("ensures.rs"));
     rust.push_str("\nfn main() {\n");
-    for (_number, line) in code.lines().enumerate() {
-        rust.push_str(&translate(line));
+    for (number, line) in code.lines().enumerate() {
+        rust.push_str(&translate(line, number + 1));
         rust.push('\n');
     }
     rust.push('}');
