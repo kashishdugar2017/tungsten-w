@@ -41,6 +41,7 @@ fn run_line(line: &str) {
 }
 
 fn translate(line: &str) -> String {
+    let line = line.trim();
     if line.starts_with("ensures") {
         let question = line.replace("ensures ", "");
         format!("ensures({}, {:?});", question, line)
