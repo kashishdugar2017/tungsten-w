@@ -1,4 +1,6 @@
-ensures "snowman" has "snow"
-ensures "red" not "red"
-ensures 7 even
-ensures 40 between 30 40
+ensures 7 odd
+ensures "" is empty
+ensures "swim" is not empty
+ensures "snowman" starts with "man"
+ensures "snowman" ends with "man"
+ensures "fly" longer than 8

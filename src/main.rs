@@ -21,6 +21,10 @@ fn run_line(line: &str) {
                 let left: i32 = words[1].parse().expect("Not a number");
                 ensures(left % 2 == 0, line);
             },
+            "odd" => {
+                let left: i32 = words[1].parse().expect("Not a number");
+                ensures(left % 2 == 1, line);
+            },
             "between" => {
                 let middle: i32 = words[1].parse().expect("Not a number");
                 let low: i32 = words[3].parse().expect("Not a number");
@@ -44,14 +48,32 @@ fn run_line(line: &str) {
 
 #[allow(dead_code)]
 fn meaning(question: &str) -> String {
+    if let Some (left) = question.strip_suffix(" is not empty") {
+        return format!("!{}.is_empty()", left);
+    }
     if let Some ((left, right)) = question.split_once(" has ") {
         return format!("{}.contains({})", left, right);
+    }
+    if let Some ((left, right)) = question.split_once(" starts with ") {
+        return format!("{}.starts_with({})", left, right);
+    }
+    if let Some ((left, right)) = question.split_once(" ends with ") {
+        return format!("{}.ends_with({})", left, right);
     }
     if let Some ((left, right)) = question.split_once(" not ") {
         return format!("{} != {}", left, right);
     }
+    if let Some ((left, right)) = question.split_once(" longer than ") {
+        return format!("{}.len() > {}", left, right);
+    }
     if let Some (left) = question.strip_suffix(" even") {
         return format!("{} % 2 == 0", left);
+    }
+    if let Some (left) = question.strip_suffix(" odd") {
+        return format!("{} % 2 == 1", left);
+    }
+    if let Some (left) = question.strip_suffix(" is empty") {
+        return format!("{}.is_empty()", left);
     }
     if let Some ((mid, rest)) = question.split_once(" between ") {
         if let Some ((low, high)) = rest.split_once(" ") {
