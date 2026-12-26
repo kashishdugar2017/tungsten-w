@@ -1,7 +1,7 @@
 {
   "scopeName": "source.tungsten",
   "patterns": [
-    { "name": "keyword.control.tungsten", "match": "\\b(ensures|not|even|has|between|demands|odd|is empty|is not empty|starts with|ends with|longer than)\\b" },
+    { "name": "keyword.control.tungsten", "match": "\\b(ensures|not|even|has|between|demands|odd|is empty|is not empty|starts with|ends with|longer than|shorter than|at least|at most|positive|negative|multiple of|is in)\\b" },
     { "name": "constant.numeric.tungsten", "match": "\\b[0-9]+\\b" },
     { "name": "keyword.operator.tungsten", "match": "==|<|>" },
     { "include": "source.rust" }

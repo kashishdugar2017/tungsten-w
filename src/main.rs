@@ -54,6 +54,9 @@ fn meaning(question: &str) -> String {
     if let Some ((left, right)) = question.split_once(" has ") {
         return format!("{}.contains({})", left, right);
     }
+    if let Some ((left, right)) = question.split_once(" is in ") {
+        return format!("{}.contains(&{})", right, left);
+    }
     if let Some ((left, right)) = question.split_once(" starts with ") {
         return format!("{}.starts_with({})", left, right);
     }
@@ -63,14 +66,32 @@ fn meaning(question: &str) -> String {
     if let Some ((left, right)) = question.split_once(" not ") {
         return format!("{} != {}", left, right);
     }
+    if let Some ((left, right)) = question.split_once(" multiple of ") {
+        return format!("{} % {} == 0", left, right);
+    }
+    if let Some ((left, right)) = question.split_once(" at least ") {
+        return format!("{} >= {}", left, right);
+    }
+    if let Some ((left, right)) = question.split_once(" at most ") {
+        return format!("{} <= {}", left, right);
+    }
     if let Some ((left, right)) = question.split_once(" longer than ") {
         return format!("{}.len() > {}", left, right);
+    }
+    if let Some ((left, right)) = question.split_once(" shorter than ") {
+        return format!("{}.len() < {}", left, right);
     }
     if let Some (left) = question.strip_suffix(" even") {
         return format!("{} % 2 == 0", left);
     }
     if let Some (left) = question.strip_suffix(" odd") {
         return format!("{} % 2 == 1", left);
+    }
+    if let Some (left) = question.strip_suffix(" positive") {
+        return format!("{} > 0", left);
+    }
+    if let Some (left) = question.strip_suffix(" negative") {
+        return format!("{} < 0", left);
     }
     if let Some (left) = question.strip_suffix(" is empty") {
         return format!("{}.is_empty()", left);
