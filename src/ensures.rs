@@ -1,3 +1,4 @@
+#[allow(dead_code)]
 fn ensures(promise: bool, name: &str) {
     if promise == true {
     } else {
@@ -5,6 +6,7 @@ fn ensures(promise: bool, name: &str) {
     }
 }
 
+#[allow(dead_code)]
 fn demands(promise: bool, name: &str) {
     if promise == true {
     } else {

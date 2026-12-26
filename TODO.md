@@ -10,7 +10,7 @@
 - [x] 7. Decide: stop or carry on when a promise breaks?
 - [x] 8. Run any file: `tungsten-w swim.w`
 - [x] 9. Work on Mac and Linux
-- [ ] 10. Bring back `has`, `not`, `even` and `between`
+- [x] 10. Bring back `has`, `not`, `even` and `between`
 
 ## Make it mine
 - [ ] 11. Build the translator again from an empty file

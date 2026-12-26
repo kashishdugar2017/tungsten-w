@@ -44,6 +44,20 @@ fn run_line(line: &str) {
 
 #[allow(dead_code)]
 fn meaning(question: &str) -> String {
+    if let Some ((left, right)) = question.split_once(" has ") {
+        return format!("{}.contains({})", left, right);
+    }
+    if let Some ((left, right)) = question.split_once(" not ") {
+        return format!("{} != {}", left, right);
+    }
+    if let Some (left) = question.strip_suffix(" even") {
+        return format!("{} % 2 == 0", left);
+    }
+    if let Some ((mid, rest)) = question.split_once(" between ") {
+        if let Some ((low, high)) = rest.split_once(" ") {
+            return format!("{} < {} && {} > {}", low, mid, high, mid);
+        }
+    }
     question.to_string()
 }
 
