@@ -21,7 +21,7 @@
 - [ ] 14. Three people try it, and I fix what confused them
 
 ## Later
-- [ ] Promises like `ensures list is not empty`
+- [x] Promises like `ensures list is not empty`
 - [ ] Rust packed inside, so people install only one thing
 - [ ] Use `main.w` as the main file
 - [ ] Write the book
