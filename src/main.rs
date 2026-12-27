@@ -12,7 +12,7 @@ fn run_line(line: &str) {
     if words.is_empty() {
         return;
     }
-    if words[0] == "ensures " {
+    if words[0] == "ensures" {
         match words[2] {
             "==" => ensures(words[1] == words[3], line),
             "not" => ensures(words[1] != words[3], line),
@@ -119,11 +119,11 @@ fn meaning(question: &str) -> String {
 fn translate(line: &str, number: usize) -> String {
     let line = line.trim();
     let label = format!("line {}: {}", number, line);
-    if line.starts_with("ensures") {
+    if line.starts_with("ensures ") {
         let question = line.replacen("ensures ", "", 1);
         format!("ensures({}, {:?});", meaning(&question), label)
     }
-    else if line.starts_with("demands") {
+    else if line.starts_with("demands ") {
         let question = line.replacen("demands", "", 1);
         format!("demands({}, {:?});", meaning(&question), label)
     }
