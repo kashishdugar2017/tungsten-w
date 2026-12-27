@@ -13,7 +13,7 @@ tungsten.w is all of Rust, plus promises. So this book has two parts: first Rust
 2. [A swim game](02-swim-game.md)
 3. [Variables, functions and loops](03-variables-functions-loops.md)
 4. [Ownership: the water bottle](04-ownership.md)
-5. Structs: a blank form
+5. [Structs: a blank form](05-structs.md)
 6. Enums and match: which door?
 7. Many files: packages, crates and modules
 8. Lists and maps: the swimsuit drawer and valet parking
