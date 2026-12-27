@@ -13,12 +13,11 @@
 - [x] 10. Bring back `has`, `not`, `even` and `between`
 
 ## Make it mine
-- [ ] 11. Build the translator again from an empty file
-- [ ] 12. Add one idea that no other language has
-- [ ] 13. Write 3 example programs
+- [ ] 11. Add one idea that no other language has
+- [x] 12. Write 3 example programs
 
 ## Test it
-- [ ] 14. Three people try it, and I fix what confused them
+- [ ] 13. Three people try it, and I fix what confused them
 
 ## Later
 - [x] Promises like `ensures list is not empty`
