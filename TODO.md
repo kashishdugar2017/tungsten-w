@@ -24,4 +24,4 @@
 - [x] Promises like `ensures list is not empty`
 - [ ] Rust packed inside, so people install only one thing
 - [ ] Use `main.w` as the main file
-- [ ] Write the book
+- [-] Write the book
