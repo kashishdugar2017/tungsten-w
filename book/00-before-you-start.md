@@ -66,6 +66,18 @@ Promise broken: line 6: demands score < 10
 
 You ran tungsten.w! The promises are broken on purpose, so that you can see what it looks like.
 
+## Save your work!
+
+Press **Ctrl + S** to save. (On a Mac it's **Cmd + S**.) Do it every few minutes, and always before you run your program. If you don't save, tungsten.w runs the old one!
+
+How do you know if it's saved? Look at the file's name at the top of VS Code. A dot next to it means "not saved yet".
+
+Three more keys that help:
+
+- **Ctrl + Z** takes back your last change. (On a Mac: **Cmd + Z**.)
+- **Up arrow** in the terminal brings back the last thing you typed there.
+- **Ctrl + C** in the terminal stops a program that won't stop.
+
 ## If it doesn't work
 
 Did you get this?
