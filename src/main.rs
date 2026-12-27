@@ -46,46 +46,57 @@ fn run_line(line: &str) {
     }
 }
 
+fn cut(question: &str, word: &str) -> Option<(String, String)> {
+    for (place, _) in question.match_indices(word) {
+        let before = &question[..place];
+        let after = &question[place + word.len()..];
+        if before.matches('"').count() % 2 == 0 {
+            return Some((before.to_string(), after.to_string()));
+        }
+    }
+    None
+}
+
 #[allow(dead_code)]
 fn meaning(question: &str) -> String {
     if let Some (left) = question.strip_suffix(" is not empty") {
         return format!("!{}.is_empty()", left);
     }
-    if let Some ((left, right)) = question.split_once(" has ") {
+    if let Some ((left, right)) = cut(question, " has ") {
         return format!("{}.contains({})", left, right);
     }
-    if let Some ((left, right)) = question.split_once(" is in ") {
+    if let Some ((left, right)) = cut(question, " is in ") {
         return format!("{}.contains(&{})", right, left);
     }
-    if let Some ((left, right)) = question.split_once(" starts with ") {
+    if let Some ((left, right)) = cut(question, " starts with ") {
         return format!("{}.starts_with({})", left, right);
     }
-    if let Some ((left, right)) = question.split_once(" ends with ") {
+    if let Some ((left, right)) = cut(question, " ends with ") {
         return format!("{}.ends_with({})", left, right);
     }
-    if let Some ((left, right)) = question.split_once(" not ") {
+    if let Some ((left, right)) = cut(question, " not ") {
         return format!("{} != {}", left, right);
     }
-    if let Some ((left, right)) = question.split_once(" multiple of ") {
+    if let Some ((left, right)) = cut(question, " multiple of ") {
         return format!("{} % {} == 0", left, right);
     }
-    if let Some ((left, right)) = question.split_once(" at least ") {
+    if let Some ((left, right)) = cut(question, " at least ") {
         return format!("{} >= {}", left, right);
     }
-    if let Some ((left, right)) = question.split_once(" at most ") {
+    if let Some ((left, right)) = cut(question, " at most ") {
         return format!("{} <= {}", left, right);
     }
-    if let Some ((left, right)) = question.split_once(" longer than ") {
+    if let Some ((left, right)) = cut(question, " longer than ") {
         return format!("{}.len() > {}", left, right);
     }
-    if let Some ((left, right)) = question.split_once(" shorter than ") {
+    if let Some ((left, right)) = cut(question, " shorter than ") {
         return format!("{}.len() < {}", left, right);
     }
     if let Some (left) = question.strip_suffix(" even") {
         return format!("{} % 2 == 0", left);
     }
     if let Some (left) = question.strip_suffix(" odd") {
-        return format!("{} % 2 == 1", left);
+        return format!("{} % 2 != 0", left);
     }
     if let Some (left) = question.strip_suffix(" positive") {
         return format!("{} > 0", left);
@@ -96,7 +107,7 @@ fn meaning(question: &str) -> String {
     if let Some (left) = question.strip_suffix(" is empty") {
         return format!("{}.is_empty()", left);
     }
-    if let Some ((mid, rest)) = question.split_once(" between ") {
+    if let Some ((mid, rest)) = cut(question, " between ") {
         if let Some ((low, high)) = rest.split_once(" ") {
             return format!("{} < {} && {} > {}", low, mid, high, mid);
         }
