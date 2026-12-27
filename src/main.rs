@@ -12,7 +12,7 @@ fn run_line(line: &str) {
     if words.is_empty() {
         return;
     }
-    if words[0] == "ensures" {
+    if words[0] == "ensures " {
         match words[2] {
             "==" => ensures(words[1] == words[3], line),
             "not" => ensures(words[1] != words[3], line),
