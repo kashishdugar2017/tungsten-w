@@ -1,0 +1,25 @@
+use std::io;
+
+    let password = String::from("teddyhasnohead7");
+    loop {
+        ensures password longer than 8
+        ensures password not starts with "123"
+        println!("What is the password");
+        let mut guess = String::new();
+            io::stdin()
+                .read_line(&mut guess)
+                .expect("OOPS! Failed to read line");
+            let guess = guess.trim();
+
+        if guess == password {
+            println!("Enter!");
+            break;
+        }
+        else {
+            println!("Try again");
+            continue;
+        }
+    }
+
+
+

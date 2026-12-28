@@ -52,21 +52,19 @@ enum Door {
     Monster,
 }
 
-fn main() {
-    let mut cakes = 0;
-    for door in [Door::Pool, Door::Cake, Door::Monster] {
-        match door {
-            Door::Pool => println!("Splash!, Splish!"),
-            Door::Cake => {
-                println!("Yum!");
-                cakes += 1;
-            }
-            Door::Monster => println!("Run!"),
+let mut cakes = 0;
+for door in [Door::Pool, Door::Cake, Door::Monster] {
+    match door {
+        Door::Pool => println!("Splash!, Splish!"),
+        Door::Cake => {
+            println!("Yum!");
+            cakes += 1;
         }
+        Door::Monster => println!("Run!"),
     }
-    ensures cakes at least 1
-    ensures cakes at most 1
 }
+ensures cakes at least 1
+ensures cakes at most 1
 ```
 
 ## Break it!

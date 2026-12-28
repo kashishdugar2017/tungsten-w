@@ -59,6 +59,12 @@ fn cut(question: &str, word: &str) -> Option<(String, String)> {
 
 #[allow(dead_code)]
 fn meaning(question: &str) -> String {
+    if let Some ((left, right)) = cut(question, " not starts with ") {
+        return format!("!{}.starts_with({})", left, right);
+    }
+    if let Some ((left, right)) = cut(question, " ends with ") {
+        return format!("{}.ends_with({})", left, right);
+    }
     if let Some (left) = question.strip_suffix(" is not empty") {
         return format!("!{}.is_empty()", left);
     }
@@ -71,8 +77,8 @@ fn meaning(question: &str) -> String {
     if let Some ((left, right)) = cut(question, " starts with ") {
         return format!("{}.starts_with({})", left, right);
     }
-    if let Some ((left, right)) = cut(question, " ends with ") {
-        return format!("{}.ends_with({})", left, right);
+    if let Some ((left, right)) = cut(question, " not ends with ") {
+        return format!("!{}.ends_with({})", left, right);
     }
     if let Some ((left, right)) = cut(question, " not ") {
         return format!("{} != {}", left, right);
