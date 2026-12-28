@@ -43,13 +43,15 @@ Two words make a promise:
 | `ensures` | it tells you, and carries on |
 | `demands` | it tells you, and stops the program |
 
-And 17 words ask the question:
+And 19 words ask the question:
 
 | Word | Example |
 |---|---|
 | `has` | `ensures "snowman" has "snow"` |
 | `starts with` | `ensures "snowman" starts with "snow"` |
 | `ends with` | `ensures "snowman" ends with "man"` |
+| `not starts with` | `ensures "snowman" not starts with "sun"` |
+| `not ends with` | `ensures "snowman" not ends with "ball"` |
 | `is in` | `ensures "fly" is in strokes` |
 | `not` | `ensures "red" not "green"` |
 | `is empty` | `ensures "" is empty` |
