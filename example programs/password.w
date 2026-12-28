@@ -1,6 +1,8 @@
 use std::io;
 
     let password = String::from("teddyhasnohead7");
+
+    
     loop {
         ensures password longer than 8
         ensures password not starts with "123"
