@@ -109,7 +109,7 @@ fn translate(line: &str, number: usize) -> String {
 }
 
 fn main() {
-    let file = std::env::args().nth(1).unwrap_or("first.w".to_string());
+    let file = std::env::args().nth(1).unwrap_or("main.w".to_string());
     let code = std::fs::read_to_string(&file).expect("Can't find the file");
     let mut rust = String::new();
     rust.push_str(include_str!("ensures.rs"));

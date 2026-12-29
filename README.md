@@ -31,7 +31,7 @@ You need [Rust](https://www.rust-lang.org/tools/install). It works on Windows an
 
 1. Download this repository: click the green **Code** button, then **Download ZIP**, and unzip it.
 2. Open a terminal in the folder.
-3. Type `cargo run`. That runs `first.w`.
+3. Type `cargo run`. That runs `main.w`.
 4. Make your own file, like `hello.w`, and type `cargo run hello.w`.
 
 ## The words

@@ -22,7 +22,7 @@
 ## Later
 - [x] Promises like `ensures list is not empty`
 - [ ] Rust packed inside, so people install only one thing
-- [ ] Use `main.w` as the main file
+- [x] Use `main.w` as the main file
 - [x] New word: `not has`
 - [x] New word: `exactly`, like `ensures code exactly 7`
-- [-] Write the book
+- [x] Write the book
