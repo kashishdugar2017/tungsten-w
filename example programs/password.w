@@ -1,6 +1,6 @@
 use std::io;
 
-    let password = String::from("asdfghjkl");
+    let password = String::from("asdfghjk");
     let mut tries = 0;
 
     ensures password longer than 8
