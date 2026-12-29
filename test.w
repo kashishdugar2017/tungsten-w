@@ -1,3 +1,2 @@
-ensures "she has it" starts with "she"
-ensures "i am not here" longer than 5
-ensures "red" not "do not go"
+ensures 7 > 5 and 10 < 20
+demands "snowman" starts with "asdfghjkl"

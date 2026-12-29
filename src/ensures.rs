@@ -10,7 +10,7 @@ fn ensures(promise: bool, name: &str) {
 fn demands(promise: bool, name: &str) {
     if promise == true {
     } else {
-        println!("Promise broken: {}", name);
+        println!("HALTE! Demand not met: {}", name);
         std::process::exit(1);
     }
 }
