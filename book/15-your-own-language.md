@@ -6,7 +6,7 @@ In this chapter you teach tungsten.w to speak **your** language!
 
 Nearly every programming language is in English. But most people in the world speak something else at home. They can think just as well, so why should they have to learn English first?
 
-I would like to teach it too know every word in rust and write a short program in french!
+I would like to teach it to know every word in rust and write a short program in French!
 
 ## Teaching it a word
 
@@ -84,7 +84,7 @@ You never taught it the word `manno`, so it doesn't know what to do. tungsten.w 
 
 ## Your turn
 
-Use a program from any earlier chapter (or you own!) and make it into the langugae you grew up speaking
+Use a program from any earlier chapter (or your own!) and make it into the language you grew up speaking
 
 **That's the end of the book. Now go and promise something, in any language you like!**
 
