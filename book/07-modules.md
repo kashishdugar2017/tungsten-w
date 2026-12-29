@@ -85,8 +85,6 @@ Every guest gets 2 pancakes, and there are 4 guests. So you can promise that the
 ## The whole program
 
 ```rust
-
-```rust
 mod kitchen {
     pub fn breakfast(guests: i32) -> i32 {
         println!("Pancakes for {} guests!", guests);
