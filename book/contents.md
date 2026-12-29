@@ -27,4 +27,3 @@ tungsten.w is all of Rust, plus promises. So this book has two parts: first Rust
 13. [The lazy packer: how to write a good promise](13-lazy-packer.md)
 14. [How tungsten.w works inside](14-inside.md)
 
-*This book is just starting, so most chapters aren't written yet.*
