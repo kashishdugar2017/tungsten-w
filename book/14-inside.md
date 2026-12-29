@@ -81,6 +81,4 @@ That's not tungsten
 
 1. Find a `main.rs` inside your `tungsten-w` folder and add one new word and tell me about it: open an issue on GitHub
 
-**That's the end of the book. Now go and promise something!**
-
-[Back to the contents](contents.md)
+[Next: Chapter 15: Your own language](15-your-own-language.md) | [Back to the contents](contents.md)
