@@ -1,6 +1,6 @@
 # Chapter 14: How tungsten.w works inside
 
-In this chapter you open up tungsten.w and look at the wheels. It's only about 120 lines long, and you've already learned everything you need to read it!
+In this chapter you open up tungsten.w and look at the wheels. It's only about 130 lines long, and you've already learned everything you need to read it!
 
 ## It's a translator
 

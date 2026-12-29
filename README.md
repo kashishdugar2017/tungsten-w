@@ -43,7 +43,7 @@ Two words make a promise:
 | `ensures` | it tells you, and carries on |
 | `demands` | it tells you, and stops the program |
 
-And 21 words ask the question:
+And 25 words ask the question:
 
 | Word | Example |
 |---|---|
@@ -68,6 +68,10 @@ And 21 words ask the question:
 | `between` | `ensures 10 between 5 20` (5 and 20 are out) |
 | `at least` | `ensures 7 at least 7` (7 is in) |
 | `at most` | `ensures 7 at most 7` (7 is in) |
+| `same as` | `ensures "Rust" same as "Rust"` |
+| `sorted` | `ensures [28, 30, 31] sorted` |
+| `capital` | `ensures "Tara" capital` (starts with a big letter) |
+| `and` | `ensures 7 odd and 7 at least 5` (both must be true) |
 
 Signs from Rust, like `==`, `<` and `>`, work too.
 

@@ -27,7 +27,7 @@ Ask yourself: "If this is broken, is it dangerous or silly to go on?"
 | The music is too loud | `ensures` |
 | No list to look at | `demands` |
 
-`demands` uses the same 21 words as `ensures`.
+`demands` uses the same 25 words as `ensures`.
 
 ## Where do I put it?
 

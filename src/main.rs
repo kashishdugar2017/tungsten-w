@@ -11,6 +11,15 @@ fn cut(question: &str, word: &str) -> Option<(String, String)> {
 
 #[allow(dead_code)]
 fn meaning(question: &str) -> String {
+    if let Some ((left, right)) = cut(question, " and ") {
+        return format!("({}) && ({})", meaning(&left), meaning(&right));
+    }
+    if let Some (left) = question.strip_suffix(" sorted") {
+        return format!("{}.is_sorted()", left);
+    }
+    if let Some (left) = question.strip_suffix(" capital") {
+        return format!("{}.starts_with(char::is_uppercase)", left);
+    }
     if let Some ((left, right)) = cut(question, " not has ") {
         return format!("!{}.contains({})", left, right);
     }
@@ -43,6 +52,9 @@ fn meaning(question: &str) -> String {
     }
     if let Some ((left, right)) = cut(question, " at least ") {
         return format!("{} >= {}", left, right);
+    }
+    if let Some ((left, right)) = cut(question, " same as ") {
+        return format!("{} == {}", left, right);
     }
     if let Some ((left, right)) = cut(question, " at most ") {
         return format!("{} <= {}", left, right);

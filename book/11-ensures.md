@@ -20,7 +20,7 @@ You could look at your program and say "that's fine!". But next week you change 
 
 ## The words
 
-Every promise has a **word** in the middle, or at the end. Here are all 21 of them, and all these promises are true:
+Every promise has a **word** in the middle, or at the end. Here are all 25 of them, and all these promises are true:
 
 | Word | Example |
 |---|---|
@@ -45,6 +45,10 @@ Every promise has a **word** in the middle, or at the end. Here are all 21 of th
 | `between` | `ensures 10 between 5 20` (5 and 20 are out) |
 | `at least` | `ensures 7 at least 7` (7 is in) |
 | `at most` | `ensures 7 at most 7` (7 is in) |
+| `same as` | `ensures "Rust" same as "Rust"` |
+| `sorted` | `ensures [28, 30, 31] sorted` |
+| `capital` | `ensures "Tara" capital` (starts with a big letter) |
+| `and` | `ensures 7 odd and 7 at least 5` (both must be true) |
 
 And if you know Rust's signs, like `==`, `<` and `>`, they work, too.
 
