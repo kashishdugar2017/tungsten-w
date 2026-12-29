@@ -13,7 +13,7 @@
 - [x] 10. Bring back `has`, `not`, `even` and `between`
 
 ## Make it mine
-- [ ] 11. Add one idea that no other language has
+- [x] 11. Add one idea that no other language has
 - [x] 12. Write 3 example programs
 
 ## Test it
