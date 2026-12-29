@@ -75,7 +75,7 @@ That's not tungsten
 
 ## Your turn
 
-1. Find a `main.rs` inside your `tungsten-w` folder and add one new word and email it to me(*kashishdugar2017@gmail.com*)
+1. Find a `main.rs` inside your `tungsten-w` folder and add one new word and tell me about it: open an issue on GitHub
 
 **That's the end of the book. Now go and promise something!**
 
