@@ -23,6 +23,6 @@
 - [x] Promises like `ensures list is not empty`
 - [ ] Rust packed inside, so people install only one thing
 - [ ] Use `main.w` as the main file
-- [ ] New word: `not has`
-- [ ] New word: `exactly`, like `ensures code exactly 7 long`
+- [x] New word: `not has`
+- [x] New word: `exactly`, like `ensures code exactly 7`
 - [-] Write the book

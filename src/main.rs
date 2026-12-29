@@ -1,51 +1,3 @@
-#[allow(dead_code)]
-fn ensures(promise: bool, name: &str) {
-    if promise == true {
-    } else {
-        println!("Promise broken: {}", name)
-    }
-}
-
-#[allow(dead_code)]
-fn run_line(line: &str) {
-    let words: Vec<&str> = line.split_whitespace().collect();
-    if words.is_empty() {
-        return;
-    }
-    if words[0] == "ensures" {
-        match words[2] {
-            "==" => ensures(words[1] == words[3], line),
-            "not" => ensures(words[1] != words[3], line),
-            "has" => ensures(words[1].contains(words[3]), line),
-            "even" => {
-                let left: i32 = words[1].parse().expect("Not a number");
-                ensures(left % 2 == 0, line);
-            },
-            "odd" => {
-                let left: i32 = words[1].parse().expect("Not a number");
-                ensures(left % 2 == 1, line);
-            },
-            "between" => {
-                let middle: i32 = words[1].parse().expect("Not a number");
-                let low: i32 = words[3].parse().expect("Not a number");
-                let high: i32 = words[4].parse().expect("Not a number");
-                ensures(middle > low && middle < high, line);
-            }
-            "<" => {
-                let left: i32 = words[1].parse().expect("Not a number");
-                let right: i32 = words[3].parse().expect("Not a number");
-                ensures(left < right, line);
-            },
-            ">" => {
-                let left: i32 = words[1].parse().expect("Not a number");
-                let right: i32 = words[3].parse().expect("Not a number");
-                ensures(left > right, line);
-            },
-            _ => panic!("I don't know that sign"),
-        }
-    }
-}
-
 fn cut(question: &str, word: &str) -> Option<(String, String)> {
     for (place, _) in question.match_indices(word) {
         let before = &question[..place];
@@ -59,6 +11,9 @@ fn cut(question: &str, word: &str) -> Option<(String, String)> {
 
 #[allow(dead_code)]
 fn meaning(question: &str) -> String {
+    if let Some ((left, right)) = cut(question, " not has ") {
+        return format!("!{}.contains({})", left, right);
+    }
     if let Some ((left, right)) = cut(question, " not ends with ") {
         return format!("!{}.ends_with({})", left, right);
     }
@@ -94,6 +49,9 @@ fn meaning(question: &str) -> String {
     }
     if let Some ((left, right)) = cut(question, " longer than ") {
         return format!("{}.len() > {}", left, right);
+    }
+    if let Some ((left, right)) = cut(question, " exactly ") {
+        return format!("{}.len() == {}", left, right);
     }
     if let Some ((left, right)) = cut(question, " shorter than ") {
         return format!("{}.len() < {}", left, right);

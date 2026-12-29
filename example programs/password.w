@@ -1,10 +1,10 @@
 use std::io;
 
-    let password = String::from("teddyhasnohead7");
+    let password = String::from("asdfghjkl");
     let mut tries = 0;
 
     ensures password longer than 8
-    ensures password not starts with "123"
+    ensures password not starts with "asdfghjk"
 
     loop {
         if tries == 3 {
