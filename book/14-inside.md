@@ -1,6 +1,6 @@
 # Chapter 14: How tungsten.w works inside
 
-In this chapter you open up tungsten.w and look at the wheels. It's only about 130 lines long, and you've already learned everything you need to read it!
+In this chapter you open up tungsten.w and look at the wheels. It's only about 160 lines long, and you've already learned everything you need to read it!
 
 ## It's a translator
 
@@ -37,6 +37,10 @@ if let Some ((left, right)) = cut(question, " at least ") {
 It cuts the promise in two, and puts `>=` in the middle. There's one of these for every word.
 
 The long words come first! `not starts with` has `starts with` inside it, so if the short one came first, it would grab the wrong promise.
+
+## Learning your words
+
+First, tungsten.w reads the whole file and collects every `word ... means ...` line in a list. Then every line goes through two functions, like a relay: `swap` changes your words into tungsten.w's words, and `translate` changes those into Rust.
 
 ## Scissors that count
 

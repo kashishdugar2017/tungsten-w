@@ -75,6 +75,21 @@ And 25 words ask the question:
 
 Signs from Rust, like `==`, `<` and `>`, work too.
 
+## Your own language
+
+You don't speak English? Teach tungsten.w your own words! Put this at the top of your file. Here it is in Hindi:
+
+```tungsten
+word वादा means ensures
+word माँग means demands
+word सम means even
+
+वादा 8 सम
+माँग 3 at least 1
+```
+
+It works with any language, and even with words that you make up.
+
 ## How it works
 
 tungsten.w is a translator:

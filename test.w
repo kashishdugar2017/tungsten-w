@@ -1,2 +1,7 @@
-ensures 7 > 5 and 10 < 20
-demands "snowman" starts with "asdfghjkl"
+word वादा means ensures
+word माँग means demands
+
+वादा 8 even
+वादा 7 even
+println!("नमस्ते!");
+माँग "snowman" starts with "sun"

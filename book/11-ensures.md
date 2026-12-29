@@ -52,6 +52,21 @@ Every promise has a **word** in the middle, or at the end. Here are all 25 of th
 
 And if you know Rust's signs, like `==`, `<` and `>`, they work, too.
 
+## Your own words
+
+You can teach tungsten.w your own language! Write `word`, then your word, then `means`, and then the word that tungsten.w knows. Here it is in Hindi:
+
+```tungsten
+word वादा means ensures
+word माँग means demands
+word सम means even
+
+वादा 8 सम
+माँग 3 at least 1
+```
+
+वादा is "promise", माँग is "demand", and सम is "even". It works with French, Malayalam, or a language that only you and your best friend speak!
+
 ## Quotes
 
 If it's a real word, put it in quotes. If it's a name from your program, don't!

@@ -91,9 +91,28 @@ fn meaning(question: &str) -> String {
     question.to_string()
 }
 
+fn swap(line: &str, words: &Vec<(String, String)>) -> String {
+    let mut line = format!("{} ", line.trim());
+    for (new, old) in words {
+        if line.starts_with(&format!("{} ", new)) {
+            line = line.replacen(new, old, 1);
+        }
+    }
+    if line.starts_with("ensures ") || line.starts_with("demands ") {
+        for (new, old) in words {
+            while let Some((left, right)) = cut(&line, &format!(" {} ", new)) {
+                line = format!("{} {} {}", left, old, right);
+            }
+        }
+    } 
+    line
+}
 #[allow(dead_code)]
 fn translate(line: &str, number: usize) -> String {
     let line = line.trim();
+    if line.starts_with("word ") && line.contains(" means ") {
+        return String::new();
+    } 
     let label = format!("line {}: {}", number, line);
     if line.starts_with("ensures ") {
         let question = line.replacen("ensures ", "", 1);
@@ -111,10 +130,19 @@ fn translate(line: &str, number: usize) -> String {
 fn main() {
     let file = std::env::args().nth(1).unwrap_or("main.w".to_string());
     let code = std::fs::read_to_string(&file).expect("Can't find the file");
+    let mut words = Vec::new();
+    for line in code.lines() {
+        if let Some(rest) = line.strip_prefix("word ") {
+            if let Some(pair) = cut(rest, " means ") {
+                words.push(pair);
+            }
+        }
+    }
     let mut rust = String::new();
     rust.push_str(include_str!("ensures.rs"));
     rust.push_str("\nfn main() {\n");
     for (number, line) in code.lines().enumerate() {
+        let line = &swap(line, &words);
         rust.push_str(&translate(line, number + 1));
         rust.push('\n');
     }
