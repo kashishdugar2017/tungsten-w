@@ -18,7 +18,7 @@ tungsten.w is all of Rust, plus promises. So this book has two parts: first Rust
 7. [Packages, crates, and modules](07-modules.md)
 8. [Maps, Strings, Vec](08-lists-and-maps.md)
 9. [When things go wrong: errors](09-errors.md)
-10. Generics, traits and lifetimes
+10. [Generics, traits and lifetimes](10-generics-traits-lifetimes.md)
 
 ## Part 2: Promises
 
