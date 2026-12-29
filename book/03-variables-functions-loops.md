@@ -118,4 +118,4 @@ help: consider making this binding mutable
 
 Make it ask for your name before starting, and print your name every time you finish a lap.
 
-[Back to the contents](contents.md)
+[Next: Chapter 4: Ownership: the water bottle](04-ownership.md) | [Back to the contents](contents.md)

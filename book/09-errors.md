@@ -108,4 +108,4 @@ That's not a time!: ParseIntError { kind: InvalidDigit }
 1. Make a similar program
 2. Break It
 
-[Back to the contents](contents.md)
+[Next: Chapter 10: Generics, traits and lifetimes](10-generics-traits-lifetimes.md) | [Back to the contents](contents.md)

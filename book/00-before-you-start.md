@@ -88,4 +88,4 @@ error: could not find `Cargo.toml`
 
 Don't panic! Look at what folder you are in. Is it the one you're supposed to be in? Type `dir` to see what's inside. If you can't see `Cargo.toml`, use `cd` to go into the right folder.
 
-[Back to the contents](contents.md)
+[Next: Chapter 1: Hello, world!](01-hello-world.md) | [Back to the contents](contents.md)

@@ -137,4 +137,4 @@ error[E0603]: function `secret_recipe` is private
 1. Make a module tree but of a sports academy you go to
 2. make another example not a hotel
 
-[Back to the contents](contents.md)
+[Next: Chapter 8: Lists and maps: the swimsuit drawer and valet parking](08-lists-and-maps.md) | [Back to the contents](contents.md)

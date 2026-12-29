@@ -6,6 +6,13 @@ by Kashish
 
 tungsten.w is all of Rust, plus promises. So this book has two parts: first Rust, and then promises.
 
+## How to study with this book
+
+1. **Take notes.** Keep a notebook next to you, and write down what's new in your own words.
+2. **Type the program and run it.** Don't copy and paste it!
+3. **Break it.** Guess what will happen first, and only then click.
+4. **Do all the exercises** in "Your turn". Then go to the next chapter.
+
 ## Part 1: Learning Rust
 
 0. [Before you start](00-before-you-start.md)

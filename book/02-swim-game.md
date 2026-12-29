@@ -108,4 +108,4 @@ Two! First the broken promise, and then "Nope".
 
 Add a section that asks for a guess on how many laps are done.
 
-[Back to the contents](contents.md)
+[Next: Chapter 3: Variables, functions and loops](03-variables-functions-loops.md) | [Back to the contents](contents.md)

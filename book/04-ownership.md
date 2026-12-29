@@ -87,4 +87,4 @@ You can't drink from a bottle that you sold!
 
 Build a similar program but with your own example.
 
-[Back to the contents](contents.md)
+[Next: Chapter 5: Structs: a blank form](05-structs.md) | [Back to the contents](contents.md)

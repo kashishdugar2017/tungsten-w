@@ -87,4 +87,4 @@ No! 5 is in the list, but it isn't at least 8, so the first promise catches him.
 
 1. ask somebody to be the lazy packer(you are the boss) and note down the whole thing. That is your own guide on how to write a good promise
 
-[Back to the contents](contents.md)
+[Next: Chapter 14: How tungsten.w works inside](14-inside.md) | [Back to the contents](contents.md)

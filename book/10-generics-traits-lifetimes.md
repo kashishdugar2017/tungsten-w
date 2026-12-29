@@ -174,4 +174,4 @@ The hotel only lives inside the `{ }`. After the `}` it's gone, but the sign sti
 
 **That was the last chapter about Rust. Next come the promises!**
 
-[Back to the contents](contents.md)
+[Next: Chapter 11: Your first promise: `ensures`](11-ensures.md) | [Back to the contents](contents.md)

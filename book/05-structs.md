@@ -90,4 +90,4 @@ Rust won't take a form that isn't finished!
 1.Make a blank form and fill it in for many suitcases.
 2.When you run it, you'll see two yellow warnings. Can you make them go away?
 
-[Back to the contents](contents.md)
+[Next: Chapter 6: Enums and match: which door?](06-enums.md) | [Back to the contents](contents.md)

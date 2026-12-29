@@ -53,4 +53,4 @@ That's okay! Put the `"` back, and it works again.
 
 Make a program print a self-intro.
 
-[Back to the contents](contents.md)
+[Next: Chapter 2: A swim game](02-swim-game.md) | [Back to the contents](contents.md)

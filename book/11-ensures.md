@@ -115,4 +115,4 @@ Without brackets, `even` only looks at the last 1, and not at the whole sum. Wit
 
 1. Choose 10 words for each make promises one broken, and one working per word
 
-[Back to the contents](contents.md)
+[Next: Chapter 12: When it must stop: `demands`](12-demands.md) | [Back to the contents](contents.md)

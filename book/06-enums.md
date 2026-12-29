@@ -91,4 +91,4 @@ error[E0004]: non-exhaustive patterns: `Door::Monster` not covered
 3. Make the monster eat a cake: cakes goes down by 1. 
 4. Make your own enum: ice cream flavours, swimming strokes, or moods of a sibling. 
 
-[Back to the contents](contents.md)
+[Next: Chapter 7: Many rooms: packages, crates and modules](07-modules.md) | [Back to the contents](contents.md)

@@ -128,4 +128,4 @@ There are only 3 swimsuits, so there is no number 10. And Rust starts counting a
 
 1. Make a map of your own: a friend's name, and their favourite ice cream. 
 
-[Back to the contents](contents.md)
+[Next: Chapter 9: When things go wrong: errors](09-errors.md) | [Back to the contents](contents.md)
